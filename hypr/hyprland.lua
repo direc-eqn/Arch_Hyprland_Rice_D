@@ -98,6 +98,9 @@ hl.config({
     misc = {
         force_default_wallpaper = -1,
         disable_hyprland_logo = true,
+        -- A manual screen-off can happen before Hypridle arms its resume hook.
+        key_press_enables_dpms = true,
+        mouse_move_enables_dpms = true,
         vrr = 1, -- Adaptive sync where supported by the monitor.
     },
     input = {

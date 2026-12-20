@@ -45,7 +45,7 @@ window#waybar {
 #workspaces button.urgent { background: @danger; color: @base; }
 #custom-launcher, #submap, #clock, #cpu, #memory,
 #custom-cpu-temperature, #custom-gpu-temperature, #custom-expressvpn,
-#network, #pulseaudio, #battery, #idle_inhibitor, #tray,
+#network, #pulseaudio, #battery, #custom-idle, #tray,
 #custom-notifications, #custom-help, #custom-power {
     padding: 0 9px;
     margin: 4px 0;
@@ -59,10 +59,11 @@ window#waybar {
 #custom-expressvpn.connected { color: @accent; }
 #custom-expressvpn.connecting, #battery.warning { color: @warning; }
 #custom-expressvpn.disconnected, #custom-expressvpn.unavailable,
-#pulseaudio.muted, #idle_inhibitor { color: @muted; }
+#pulseaudio.muted, #custom-idle { color: @muted; }
 #custom-expressvpn.error, #network.disconnected,
 #custom-cpu-temperature.critical, #custom-gpu-temperature.critical { color: @danger; }
-#battery.charging, #battery.plugged, #idle_inhibitor.activated { color: @accent; }
+#battery.charging, #battery.plugged, #custom-idle.awake { color: @accent; }
+#custom-idle.screen { color: @warning; }
 #battery.critical:not(.charging):not(.plugged), #submap {
     color: @base;
     background: @danger;
@@ -70,7 +71,7 @@ window#waybar {
 #custom-power { color: @accent; }
 #custom-help { color: @muted; }
 #custom-launcher:hover, #cpu:hover, #memory:hover, #custom-expressvpn:hover,
-#network:hover, #pulseaudio:hover, #idle_inhibitor:hover,
+#network:hover, #pulseaudio:hover, #custom-idle:hover,
 #custom-notifications:hover, #custom-help:hover, #custom-power:hover {
     background: @hover;
 }

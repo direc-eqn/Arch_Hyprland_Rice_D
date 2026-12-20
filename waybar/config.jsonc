@@ -23,7 +23,7 @@
     "network",
     "cffi/audio-mixer",
     "battery",
-    "idle_inhibitor",
+    "custom/idle",
     "tray",
     "custom/notifications",
     "custom/help",
@@ -135,14 +135,13 @@
     ],
     "tooltip-format": "{capacity}% · {timeTo}\nPower: {power:0.1f} W"
   },
-  "idle_inhibitor": {
-    "format": "{icon}",
-    "format-icons": {
-      "activated": "󰅶",
-      "deactivated": "󰾪"
-    },
-    "tooltip-format-activated": "Stay awake is ON · click to allow idle lock / sleep",
-    "tooltip-format-deactivated": "Automatic idle lock / sleep · click to stay awake"
+  "custom/idle": {
+    "exec": "python3 \"$HOME/.config/waybar/scripts/idle_mode.py\" watch",
+    "return-type": "json",
+    "restart-interval": 2,
+    "exec-on-event": false,
+    "on-click": "python3 \"$HOME/.config/waybar/scripts/idle_mode.py\" toggle",
+    "on-click-right": "python3 \"$HOME/.config/waybar/scripts/idle_mode.py\" screen"
   },
   "tray": {
     "icon-size": 16,
